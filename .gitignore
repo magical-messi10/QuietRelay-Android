@@ -1,0 +1,25 @@
+/.idea/
+/.gradle/
+/**/build/
+/local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+*.iml
+*.log
+*.env
+/.quiet-relay-private/
+/dist/
+
+# Local evidence and signing material
+/qa/
+/.kotlin/
+/captures/
+*.idsig
+*.p12
+*.pem
+*.key
+.env.*
+keystore.properties
+signing.properties

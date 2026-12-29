@@ -1,0 +1,5 @@
+<resources>
+    <!-- Firmware face redistribution is not established. Only the OFL face may enter our APK. -->
+    <item name="nothing_dot" type="font">@font/nothing_inter</item>
+    <item name="nothing_display" type="font">@font/nothing_inter</item>
+</resources>
