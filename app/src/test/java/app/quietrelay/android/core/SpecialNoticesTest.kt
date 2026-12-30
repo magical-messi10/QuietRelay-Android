@@ -39,17 +39,17 @@ class SpecialNoticesTest {
     }
 
     @Test fun incoming_call_message_and_safe_header_behave_properly() {
-        val full = IncomingCallDetector.message(Mode.FULL, "", "", "张三")
-        assertEquals("张三", full.title)
+        val full = IncomingCallDetector.message(Mode.FULL, "", "", "测试联系人")
+        assertEquals("测试联系人", full.title)
         assertEquals("正在来电", full.body)
         assertEquals("来电提醒", full.subtitle)
         assertEquals("timeSensitive", full.level)
 
-        val unknown = IncomingCallDetector.message(Mode.FULL, "", "四川成都 电信", null)
+        val unknown = IncomingCallDetector.message(Mode.FULL, "", "测试地区 测试运营商", null)
         assertEquals("未知来电", unknown.title)
-        assertEquals("四川成都 电信", unknown.body)
+        assertEquals("测试地区 测试运营商", unknown.body)
 
-        val reminder = IncomingCallDetector.message(Mode.REMINDER, "张三", "13800000000", "张三")
+        val reminder = IncomingCallDetector.message(Mode.REMINDER, "测试联系人", "TEST-CALLER-001", "测试联系人")
         assertEquals("Quiet Relay", reminder.title)
         assertEquals("有一通来电", reminder.body)
         assertEquals("timeSensitive", reminder.level)
@@ -66,7 +66,7 @@ class SpecialNoticesTest {
         val nonce = "A12345670001"
         val wire = BarkCodec.encode(
             "fake_route_key_1234", key, nonce,
-            DisplayMessage("张三", "正在来电", subtitle = "来电提醒", level = "timeSensitive")
+            DisplayMessage("测试联系人", "正在来电", subtitle = "来电提醒", level = "timeSensitive")
         )
         assertFalse(wire.contains("timeSensitive"))
         assertFalse(wire.contains("来电提醒"))
@@ -79,7 +79,7 @@ class SpecialNoticesTest {
 
         val badWire = BarkCodec.encode(
             "fake_route_key_1234", key, nonce,
-            DisplayMessage("张三", "你好", level = "invalid")
+            DisplayMessage("测试联系人", "你好", level = "invalid")
         )
         val badOut = JSONObject(badWire)
         cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key.toByteArray(Charsets.US_ASCII), "AES"), GCMParameterSpec(128, nonce.toByteArray()))
@@ -99,9 +99,9 @@ class SpecialNoticesTest {
         assertTrue(RelayRules.blocked("com.android.mms@clone"))
         assertEquals(Mode.REMINDER, RelayRules.defaultModeFor("com.unionpay@clone"))
 
-        val normal = DisplayMessage("张三", "晚上吃什么")
+        val normal = DisplayMessage("测试联系人", "晚上吃什么")
         val renamed = AppAliases.applyCustomName(normal, "工作号", protectedSource = false)
-        assertEquals("张三", renamed.title)
+        assertEquals("测试联系人", renamed.title)
         assertEquals("晚上吃什么", renamed.body)
         assertEquals("工作号", renamed.subtitle)
 

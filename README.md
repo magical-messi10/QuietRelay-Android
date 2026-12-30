@@ -4,6 +4,10 @@
 
 **1.4.1（44）** · Android 12 及以上 · Mochi 0.7.0 / Nothing · [从源码构建](#从源码构建)
 
+**源码许可** · [MIT + NO CLAUDE 1.0](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md) · [安全问题反馈](SECURITY.md)
+
+Quiet Relay 的原创部分采用 `LicenseRef-MITNC-1.0`。第 2 条对 Anthropic、关联方及条款定义的其他主体保留权利，独立用户使用工具的范围见第 2(c) 条。该许可限制特定使用者，因此本项目按源码可见（source-available）方式发布，不属于 OSI 定义的开源软件。再分发时须保留版权、许可声明及排除条款。第三方内容按各自的许可使用。
+
 ```mermaid
 flowchart LR
     A["Android 应用 / 短信 / 来电通知"] --> B["Quiet Relay 本机过滤与路由"]
